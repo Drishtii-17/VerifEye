@@ -7,6 +7,8 @@
 [![SQLite](https://img.shields.io/badge/SQLite-WAL%20Mode-003B57.svg)](https://www.sqlite.org/)
 [![License](https://img.shields.io/badge/License-Proprietary-DC2626.svg)](#license)
 
+## WebSite - https://verifeye.ayushman-misra.tech/
+
 > **VERIFEYE** is a full-stack website security and consumer transparency platform built as a TypeScript monorepo. It combines a **Chromium Browser Extension (Manifest V3)**, a **React 19 + Tailwind CSS Web Dashboard**, and an **Express + SQLite (WAL) API** powered by **13 modular security & dark-pattern detectors**, **multi-provider threat intelligence**, and an **explainable risk-scoring engine**.
 
 ---
