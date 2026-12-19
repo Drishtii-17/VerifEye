@@ -1,0 +1,415 @@
+/* src/components/ui/VerifeyeArtefactLoader.css */
+:root {
+    --obsidian: #080909;
+    --deep-charcoal: #111211;
+    --graphite: #1B1D1B;
+    --elevated-charcoal: #252725;
+    --neon-lime: #DFFF72;
+    --primary-text: #E8EAE5;
+    --secondary-text: #A5AAA4;
+    --muted-text: #777D77;
+    --glass-border: rgba(232, 234, 229, 0.10);
+    --lime-glass: rgba(223, 255, 114, 0.10);
+    --lime-border: rgba(223, 255, 114, 0.28);
+}
+
+.verifeye-artefact-root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Sizing Modifiers */
+.verifeye-artefact-root.size-standard .verifeye-stage-box {
+    width: 140px;
+    height: 140px;
+}
+
+.verifeye-artefact-root.size-compact .verifeye-stage-box {
+    width: 90px;
+    height: 90px;
+}
+
+.verifeye-artefact-root.size-inline .verifeye-stage-box {
+    width: 36px;
+    height: 36px;
+}
+
+.verifeye-stage-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.verifeye-artefact-root.size-inline .verifeye-stage-box {
+    margin-bottom: 0;
+}
+
+.artefact-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* SVG Geometry & Dynamic Variables */
+.verifeye-stage {
+    --state-accent: var(--neon-lime);
+    --state-border: var(--lime-border);
+}
+
+.verifeye-stage[data-state="verified"] {
+    --state-accent: #6EE7B7;
+    --state-border: rgba(110, 231, 183, 0.4);
+}
+
+.verifeye-stage[data-state="threat"] {
+    --state-accent: #F87171;
+    --state-border: rgba(248, 113, 113, 0.5);
+}
+
+.grid-boundary {
+    fill: none;
+    stroke: var(--glass-border);
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+}
+
+.grid-crosshair {
+    stroke: var(--glass-border);
+    stroke-width: 0.5;
+    opacity: 0.5;
+}
+
+.fragment {
+    fill: var(--graphite);
+    stroke: var(--glass-border);
+    stroke-width: 1.5;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), fill 0.4s ease, stroke 0.4s ease;
+    transform-origin: 60px 60px;
+}
+
+.inner-core {
+    fill: var(--elevated-charcoal);
+    stroke: var(--state-border);
+    stroke-width: 1.5;
+    transition: all 0.6s ease;
+    transform-origin: 60px 60px;
+}
+
+.laser-plane {
+    fill: var(--state-accent);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px var(--state-accent));
+    transform-origin: 60px 60px;
+    transition: fill 0.4s ease;
+}
+
+.core-node {
+    fill: var(--state-accent);
+    transition: fill 0.4s ease;
+}
+
+/* --- LOADING STATE CHOREOGRAPHY (2.9s Primary Cycle) --- */
+.verifeye-stage[data-state="loading"] .frag-top {
+    animation: disassembleTop 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.verifeye-stage[data-state="loading"] .frag-right {
+    animation: disassembleRight 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.verifeye-stage[data-state="loading"] .frag-bottom {
+    animation: disassembleBottom 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.verifeye-stage[data-state="loading"] .frag-left {
+    animation: disassembleLeft 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.verifeye-stage[data-state="loading"] .laser-plane {
+    animation: laserScan 2.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.verifeye-stage[data-state="loading"] .inner-core {
+    animation: corePulse 2.9s ease-in-out infinite;
+}
+.verifeye-stage[data-state="loading"] .grid-boundary {
+    animation: gridRotate 11.6s linear infinite;
+}
+
+@keyframes disassembleTop {
+    0%, 15% { transform: translate(0, 0); }
+    30%, 55% { transform: translateY(-7px); }
+    70%, 100% { transform: translate(0, 0); }
+}
+@keyframes disassembleRight {
+    0%, 15% { transform: translate(0, 0); }
+    30%, 55% { transform: translateX(7px); }
+    70%, 100% { transform: translate(0, 0); }
+}
+@keyframes disassembleBottom {
+    0%, 15% { transform: translate(0, 0); }
+    30%, 55% { transform: translateY(7px); }
+    70%, 100% { transform: translate(0, 0); }
+}
+@keyframes disassembleLeft {
+    0%, 15% { transform: translate(0, 0); }
+    30%, 55% { transform: translateX(-7px); }
+    70%, 100% { transform: translate(0, 0); }
+}
+@keyframes laserScan {
+    0%, 20% { transform: translateY(-30px); opacity: 0; }
+    35% { opacity: 1; }
+    50% { transform: translateY(0px); opacity: 1; }
+    65% { opacity: 0.8; }
+    80%, 100% { transform: translateY(35px); opacity: 0; }
+}
+@keyframes corePulse {
+    0%, 20% { transform: scale(1); }
+    40% { transform: scale(1.08); fill: var(--lime-glass); }
+    60% { transform: scale(0.96); }
+    80%, 100% { transform: scale(1); }
+}
+@keyframes gridRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- VERIFIED COMPLETION STATE --- */
+.verifeye-stage[data-state="verified"] .fragment {
+    transform: translate(0, 0);
+    stroke: var(--state-border);
+    fill: rgba(110, 231, 183, 0.05);
+}
+.verifeye-stage[data-state="verified"] .inner-core {
+    transform: scale(1.05);
+    fill: rgba(110, 231, 183, 0.1);
+}
+.verifeye-stage[data-state="verified"] .laser-plane {
+    opacity: 0;
+    transform: translateY(0);
+}
+
+/* --- THREAT DETECTED STATE --- */
+.verifeye-stage[data-state="threat"] .frag-top { transform: translateY(-9px) rotate(-3deg); }
+.verifeye-stage[data-state="threat"] .frag-right { transform: translateX(9px) rotate(3deg); }
+.verifeye-stage[data-state="threat"] .frag-bottom { transform: translateY(0); }
+.verifeye-stage[data-state="threat"] .frag-left { transform: translateX(-5px); }
+.verifeye-stage[data-state="threat"] .fragment {
+    stroke: var(--state-border);
+    fill: rgba(248, 113, 113, 0.06);
+}
+.verifeye-stage[data-state="threat"] .inner-core {
+    transform: scale(0.96);
+    fill: rgba(248, 113, 113, 0.12);
+}
+.verifeye-stage[data-state="threat"] .laser-plane {
+    transform: translateY(0);
+    opacity: 1;
+    animation: threatPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes threatPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; filter: drop-shadow(0 0 10px #F87171); }
+}
+
+/* Typography & Meta */
+.verifeye-meta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.verifeye-primary-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--primary-text);
+    text-transform: uppercase;
+}
+
+.active-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--state-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--state-accent);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.verifeye-stage[data-state="loading"] ~ .verifeye-meta .active-dot,
+.verifeye-stage-box:has([data-state="loading"]) ~ .verifeye-meta .active-dot,
+.verifeye-fullpage-center:has([data-state="loading"]) .active-dot,
+.verifeye-fullpage-loader[aria-busy="true"] .active-dot {
+    animation: dotBlink 1.45s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.verifeye-secondary-text {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted-text);
+    letter-spacing: 0.02em;
+}
+
+/* --- FULL-VIEWPORT WEBPAGE LOADER --- */
+.verifeye-fullpage-loader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 99999;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--obsidian);
+    color: var(--primary-text);
+    overflow: hidden;
+    pointer-events: auto;
+    transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.verifeye-fullpage-loader.verifeye-fullpage-exit {
+    opacity: 0;
+    transform: scale(0.985);
+    pointer-events: none;
+}
+
+/* Background atmosphere */
+.verifeye-fullpage-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 50% 40%, rgba(223, 255, 114, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.verifeye-fullpage-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(232, 234, 229, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 234, 229, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 40%, transparent 85%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.verifeye-fullpage-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(8, 9, 9, 0.85) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Cinematic HUD Frame */
+.verifeye-hud-frame {
+    position: absolute;
+    inset: 20px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+@media (min-width: 640px) {
+    .verifeye-hud-frame {
+        inset: 36px;
+    }
+}
+
+.verifeye-hud-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: rgba(223, 255, 114, 0.28);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.hud-top-left {
+    top: 0;
+    left: 0;
+    border-width: 1.5px 0 0 1.5px;
+}
+.hud-top-right {
+    top: 0;
+    right: 0;
+    border-width: 1.5px 1.5px 0 0;
+}
+.hud-bottom-left {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1.5px 1.5px;
+}
+.hud-bottom-right {
+    bottom: 0;
+    right: 0;
+    border-width: 0 1.5px 1.5px 0;
+}
+
+.verifeye-hud-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 234, 229, 0.08), transparent);
+    width: 60%;
+    left: 20%;
+}
+.hud-line-top { top: 0; }
+.hud-line-bottom { bottom: 0; }
+
+/* Centered Content Container */
+.verifeye-fullpage-center {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 90vw;
+}
+
+/* Proportional Sizing for Full-Page Centerpiece */
+.verifeye-fullpage-loader .verifeye-stage-box {
+    width: clamp(170px, 22vw, 220px);
+    height: clamp(170px, 22vw, 220px);
+    margin-bottom: 2rem;
+}
+
+.verifeye-fullpage-loader .verifeye-primary-text {
+    font-size: 0.875rem;
+    letter-spacing: 0.16em;
+}
+
+.verifeye-fullpage-loader .verifeye-secondary-text {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    max-width: 380px;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+    .fragment, .inner-core, .laser-plane, .grid-boundary, .active-dot {
+        animation: none !important;
+        transition: none !important;
+    }
+    .verifeye-fullpage-loader {
+        transition: opacity 0.01ms !important;
+    }
+}
